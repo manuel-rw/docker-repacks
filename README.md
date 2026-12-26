@@ -4,6 +4,8 @@ Repacks of open-source software that is not distributed as a public Docker image
 
 > **No warranty.** Updates from upstream may break the images at any time. Pin to a specific commit SHA tag if you need stability.
 
+Images that are superseded by an official upstream image will be deleted permanently from the registry.
+
 ## Images
 
 | Image | Upstream |
