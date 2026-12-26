@@ -41,7 +41,8 @@ COPY --from=source /src/download_models.sh ./
 COPY --from=source /src/tag_music.py /src/docker-entrypoint.py ./
 
 RUN uv pip install --system --no-cache essentia-tensorflow \
-    && uv pip install --system --no-cache -r requirements.txt
+    && grep -v '^essentia-tensorflow' requirements.txt > /tmp/requirements.txt \
+    && uv pip install --system --no-cache -r /tmp/requirements.txt
 
 ENV HOME=/app
 RUN sed -i 's/\r$//' download_models.sh && bash download_models.sh
