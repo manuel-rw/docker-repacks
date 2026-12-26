@@ -32,6 +32,10 @@ env:
   REGISTRY: ghcr.io
   IMAGE: ghcr.io/${{ github.repository }}/${{ inputs.image_name }}
 
+concurrency:
+  group: build-${{ inputs.image_name }}-${{ inputs.upstream_ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -89,4 +93,3 @@ jobs:
           labels: |
             org.opencontainers.image.source=https://github.com/${{ inputs.upstream_repo }}
             org.opencontainers.image.revision=${{ steps.upstream.outputs.sha }}
-            org.opencontainers.image.created=${{ github.event.repository.pushed_at || '' }}
