@@ -12,6 +12,10 @@ on:
         type: string
         default: ""
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
   build:
     uses: ./.github/workflows/_reusable-build.yml
