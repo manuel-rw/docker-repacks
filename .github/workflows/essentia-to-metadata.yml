@@ -21,4 +21,4 @@ jobs:
       upstream_repo: WB2024/Essentia-to-Metadata
       upstream_ref: ${{ inputs.upstream_ref }}
     secrets:
-      github_token: ${{ secrets.GITHUB_TOKEN }}
+      token: ${{ secrets.GITHUB_TOKEN }}

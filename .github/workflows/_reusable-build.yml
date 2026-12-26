@@ -21,7 +21,7 @@ on:
         type: string
         default: ""
     secrets:
-      github_token:
+      token:
         required: true
 
 permissions:
@@ -46,7 +46,7 @@ jobs:
       - name: Resolve upstream commit SHA
         id: upstream
         env:
-          GH_TOKEN: ${{ secrets.github_token }}
+          GH_TOKEN: ${{ secrets.token }}
         run: |
           ref="${{ inputs.upstream_ref }}"
           if [ -z "$ref" ]; then
@@ -65,7 +65,7 @@ jobs:
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
-          password: ${{ secrets.github_token }}
+          password: ${{ secrets.token }}
 
       - name: Skip build if image for this upstream SHA already exists
         id: check
