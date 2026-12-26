@@ -1,0 +1,24 @@
+name: build-essentia-to-metadata
+
+on:
+  schedule:
+    # Check for upstream changes daily at 04:00 UTC
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+    inputs:
+      upstream_ref:
+        description: "Upstream ref to build (branch, tag or commit SHA; empty = latest of default branch)"
+        required: false
+        type: string
+        default: ""
+
+jobs:
+  build:
+    uses: ./.github/workflows/_reusable-build.yml
+    with:
+      image_name: essentia-to-metadata
+      image_dir: images/essentia-to-metadata
+      upstream_repo: WB2024/Essentia-to-Metadata
+      upstream_ref: ${{ inputs.upstream_ref }}
+    secrets:
+      github_token: ${{ secrets.GITHUB_TOKEN }}

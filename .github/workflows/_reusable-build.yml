@@ -1,0 +1,92 @@
+name: reusable-image-build
+
+on:
+  workflow_call:
+    inputs:
+      image_name:
+        description: "Image name appended to the GHCR package path (e.g. essentia-to-metadata)"
+        required: true
+        type: string
+      image_dir:
+        description: "Directory containing the Dockerfile, relative to repo root"
+        required: true
+        type: string
+      upstream_repo:
+        description: "Upstream repo as owner/name"
+        required: true
+        type: string
+      upstream_ref:
+        description: "Upstream branch, tag or commit SHA to build (empty = default branch)"
+        required: false
+        type: string
+        default: ""
+    secrets:
+      github_token:
+        required: true
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE: ghcr.io/${{ github.repository }}/${{ inputs.image_name }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve upstream commit SHA
+        id: upstream
+        env:
+          GH_TOKEN: ${{ secrets.github_token }}
+        run: |
+          ref="${{ inputs.upstream_ref }}"
+          if [ -z "$ref" ]; then
+            ref=$(gh api "repos/${{ inputs.upstream_repo }}/commits" --jq '.[0].sha')
+          else
+            sha=$(gh api "repos/${{ inputs.upstream_repo }}/commits/${ref}" --jq '.sha' 2>/dev/null || true)
+            if [ -n "$sha" ]; then
+              ref="$sha"
+            fi
+          fi
+          echo "ref=${ref}" >> "$GITHUB_OUTPUT"
+          echo "sha=${ref}" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.github_token }}
+
+      - name: Skip build if image for this upstream SHA already exists
+        id: check
+        run: |
+          if docker manifest inspect "${{ env.IMAGE }}:${{ steps.upstream.outputs.sha }}" > /dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Image for SHA ${{ steps.upstream.outputs.sha }} already published, skipping."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build and push image
+        if: steps.check.outputs.exists == 'false'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ inputs.image_dir }}/Dockerfile
+          push: true
+          build-args: |
+            UPSTREAM_REPO=${{ inputs.upstream_repo }}
+            UPSTREAM_REF=${{ steps.upstream.outputs.sha }}
+          tags: |
+            ${{ env.IMAGE }}:${{ steps.upstream.outputs.sha }}
+            ${{ env.IMAGE }}:latest
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ inputs.upstream_repo }}
+            org.opencontainers.image.revision=${{ steps.upstream.outputs.sha }}
+            org.opencontainers.image.created=${{ github.event.repository.pushed_at || '' }}
