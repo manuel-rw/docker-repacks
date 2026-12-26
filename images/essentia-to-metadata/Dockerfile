@@ -8,10 +8,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         ca-certificates wget \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
-RUN wget -q "https://github.com/${UPSTREAM_REPO}/archive/${UPSTREAM_REF}.tar.gz" -O upstream.tar.gz \
-    && mkdir upstream \
-    && tar -xzf upstream.tar.gz -C upstream --strip-components=1 \
-    && rm upstream.tar.gz
+RUN wget -q "https://github.com/${UPSTREAM_REPO}/archive/${UPSTREAM_REF}.tar.gz" -O /tmp/upstream.tar.gz \
+    && tar -xzf /tmp/upstream.tar.gz -C /src --strip-components=1 \
+    && rm /tmp/upstream.tar.gz
 
 FROM python:3.10-slim
 ARG UPSTREAM_REPO
