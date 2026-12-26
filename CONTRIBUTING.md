@@ -13,7 +13,7 @@ Thanks for helping keep the repacked images up to date. This repository repacks 
 
 ## Workflow
 
-- Work on a `vibe/<short-slug>-<suffix>` branch and open a draft pull request against `main`; keep commits small and fluent (one logical change per commit).
+- Open a pull request against `main` from a feature branch. Commit messages must follow [Conventional Commits](https://www.conventionalcommits.org/) (e.g. `feat:`, `fix:`, `docs:`, `ci:`), one logical change per commit.
 - Do not push directly to `main` except for maintainer housekeeping.
 - Every pull request gets a description with a Summary and Verification section.
 - The scheduled workflows need `packages: write` permission for `GITHUB_TOKEN` to push to GHCR; this is configured in the reusable workflow already.
