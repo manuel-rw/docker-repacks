@@ -9,9 +9,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /src
 ARG GITHUB_TOKEN=""
-RUN auth_header=""; [ -n "$GITHUB_TOKEN" ] && auth_header="--header=Authorization: Bearer $GITHUB_TOKEN"; \
-    wget -q $auth_header --tries=3 --retry-connrefused \
-      "https://api.github.com/repos/${UPSTREAM_REPO}/tarball/${UPSTREAM_REF}" -O /tmp/upstream.tar.gz \
+RUN if [ -n "$GITHUB_TOKEN" ]; then \
+      wget -q --header="Authorization: Bearer $GITHUB_TOKEN" --tries=3 --retry-connrefused \
+        "https://api.github.com/repos/${UPSTREAM_REPO}/tarball/${UPSTREAM_REF}" -O /tmp/upstream.tar.gz; \
+    else \
+      wget -q --tries=3 --retry-connrefused \
+        "https://api.github.com/repos/${UPSTREAM_REPO}/tarball/${UPSTREAM_REF}" -O /tmp/upstream.tar.gz; \
+    fi \
     && tar -xzf /tmp/upstream.tar.gz -C /src --strip-components=1 \
     && rm /tmp/upstream.tar.gz \
     && npm ci \
