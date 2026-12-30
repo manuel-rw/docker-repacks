@@ -67,12 +67,13 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.token }}
 
-      - name: Skip build if image for this upstream SHA already exists
+      - name: Skip build if images for this upstream SHA and repo commit already exist
         id: check
         run: |
-          if docker manifest inspect "${{ env.IMAGE }}:${{ steps.upstream.outputs.sha }}" > /dev/null 2>&1; then
+          if docker manifest inspect "${{ env.IMAGE }}:${{ steps.upstream.outputs.sha }}" > /dev/null 2>&1 \
+             && docker manifest inspect "${{ env.IMAGE }}:${{ github.sha }}" > /dev/null 2>&1; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
-            echo "Image for SHA ${{ steps.upstream.outputs.sha }} already published, skipping."
+            echo "Image for upstream SHA ${{ steps.upstream.outputs.sha }} and repo commit ${{ github.sha }} already published, skipping."
           else
             echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
@@ -89,6 +90,7 @@ jobs:
             UPSTREAM_REF=${{ steps.upstream.outputs.sha }}
           tags: |
             ${{ env.IMAGE }}:${{ steps.upstream.outputs.sha }}
+            ${{ env.IMAGE }}:${{ github.sha }}
             ${{ env.IMAGE }}:latest
           labels: |
             org.opencontainers.image.source=https://github.com/${{ inputs.upstream_repo }}
