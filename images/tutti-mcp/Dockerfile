@@ -24,7 +24,7 @@ WORKDIR /app
 COPY --from=source /src/dist ./dist
 COPY --from=source /src/node_modules ./node_modules
 COPY --from=source /src/package.json ./
-RUN npm install --no-save --omit=dev supergateway@4.5.0
+RUN npm install --no-save --omit=dev --global supergateway@4.5.0
 
 ENV TUTTI_MCP_PORT=8000
 EXPOSE 8000
