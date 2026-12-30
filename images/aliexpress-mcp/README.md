@@ -17,8 +17,10 @@ docker run -d --name aliexpress-mcp \
 | --- | --- | --- |
 | `ALIEXPRESS_MCP_TOKEN` | yes | Bearer token clients must send. Generate with `openssl rand -hex 32`. The container refuses to start without it. |
 | `ALIEXPRESS_MCP_PORT` | no | Listen port inside the container (default `8000`). |
-| `AE_REGION` / `AE_CURRENCY` / `AE_LOCALE` | no | Target market (default `DE` / `EUR` / `de_DE`). |
+| `AE_REGION` / `AE_CURRENCY` / `AE_LOCALE` | no | Target market. Defaults `DE` / `EUR` / `de_DE`, set in the entrypoint — override via compose `environment:`. |
 | `AE_BROWSER_ENABLED` | no | Browser transport for product detail (default `true`, uses the pinned Obscura binary bundled in the image). Set `false` for a browser-less run. |
+
+All other upstream env vars from its `.env.example` (`AE_IMPERSONATE`, `AE_BROWSER_TIMEOUT_MS`, `AE_TIMEZONE`, `AE_VIEWPORT_*`, `LOG_LEVEL`, ...) pass through to the server unchanged when set via `docker run -e` / compose `environment:`.
 
 ## MCP endpoint
 

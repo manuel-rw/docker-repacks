@@ -47,10 +47,7 @@ LABEL org.opencontainers.image.revision="${UPSTREAM_REF}"
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
-    PIP_NO_CACHE_DIR=1 \
-    AE_REGION=DE \
-    AE_CURRENCY=EUR \
-    AE_LOCALE=de_DE
+    PIP_NO_CACHE_DIR=1
 
 WORKDIR /app
 
