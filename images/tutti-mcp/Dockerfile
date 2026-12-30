@@ -28,4 +28,8 @@ RUN npm install --no-save --omit=dev supergateway@4.5.0
 
 ENV TUTTI_MCP_PORT=8000
 EXPOSE 8000
-CMD ["sh", "-c", ': "${TUTTI_MCP_TOKEN:?set TUTTI_MCP_TOKEN to a random secret}" && exec supergateway --stdio "node /app/dist/mcp.js" --port "$TUTTI_MCP_PORT" --outputTransport streamableHttp --apiKey "$TUTTI_MCP_TOKEN"']
+
+COPY images/tutti-mcp/entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
+
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
