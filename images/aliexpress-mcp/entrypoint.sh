@@ -7,6 +7,12 @@ set -euo pipefail
 
 export MCP_TRANSPORT=stdio
 
+# Upstream market defaults; override any of them (or any other AE_*/MCP_* var
+# from the upstream .env.example) via docker run -e / compose environment.
+export AE_REGION="${AE_REGION:-DE}"
+export AE_CURRENCY="${AE_CURRENCY:-EUR}"
+export AE_LOCALE="${AE_LOCALE:-de_DE}"
+
 exec node /usr/local/lib/node_modules/supergateway/dist/index.js \
   --stdio "aliexpress-mcp" \
   --port "${ALIEXPRESS_MCP_PORT:-8000}" \
