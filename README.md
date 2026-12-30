@@ -11,3 +11,5 @@ Images that are superseded by an official upstream image will be deleted permane
 | Image | Upstream |
 | --- | --- |
 | `ghcr.io/manuel-rw/docker-repacks/essentia-to-metadata` | [WB2024/Essentia-to-Metadata](https://github.com/WB2024/Essentia-to-Metadata) |
+| `ghcr.io/manuel-rw/docker-repacks/tutti-mcp` | [domwoe/tutti-mcp](https://github.com/domwoe/tutti-mcp) |
+| `ghcr.io/manuel-rw/docker-repacks/ricardo-mcp` | [reazndev/ricardo-mcp](https://github.com/reazndev/ricardo-mcp) |
