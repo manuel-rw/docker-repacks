@@ -88,6 +88,7 @@ jobs:
           build-args: |
             UPSTREAM_REPO=${{ inputs.upstream_repo }}
             UPSTREAM_REF=${{ steps.upstream.outputs.sha }}
+            GITHUB_TOKEN=${{ secrets.token }}
           tags: |
             ${{ env.IMAGE }}:${{ steps.upstream.outputs.sha }}
             ${{ env.IMAGE }}:${{ github.sha }}
