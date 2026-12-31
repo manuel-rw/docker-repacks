@@ -36,6 +36,7 @@ RUN npm install --no-save --omit=dev --global supergateway@4.5.0
 ENV TUTTI_MCP_PORT=8000
 EXPOSE 8000
 
+COPY images/tutti-mcp/mcp-filter.js /app/mcp-filter.js
 COPY images/tutti-mcp/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
