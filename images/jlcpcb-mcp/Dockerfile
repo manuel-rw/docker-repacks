@@ -17,7 +17,8 @@ RUN if [ -n "$GITHUB_TOKEN" ]; then \
         "https://api.github.com/repos/${UPSTREAM_REPO}/tarball/${UPSTREAM_REF}" -O /tmp/upstream.tar.gz; \
     fi \
     && tar -xzf /tmp/upstream.tar.gz -C /src --strip-components=1 \
-    && rm /tmp/upstream.tar.gz
+    && rm /tmp/upstream.tar.gz \
+    && sed -i 's|_LOG_FILE = Path(__file__).parent.parent / "data" / "jlcpcb_mcp.log"|_LOG_FILE = Path(os.environ.get("JLCPCB_LOG_DIR", "/data")) / "jlcpcb_mcp.log"|' /src/jlcpcb_mcp/server.py
 
 FROM node:22-slim AS supergateway
 RUN npm install --omit=dev --global supergateway@4.5.0
@@ -54,7 +55,8 @@ RUN useradd --system --uid 10001 --create-home --shell /usr/sbin/nologin mcp \
     && mkdir -p /data \
     && chown mcp:mcp /data
 
-ENV JLCPCB_DB_PATH=/data/lcsc_parts.db
+ENV JLCPCB_DB_PATH=/data/lcsc_parts.db \
+    JLCPCB_LOG_DIR=/data
 VOLUME ["/data"]
 
 COPY images/jlcpcb-mcp/entrypoint.sh /usr/local/bin/entrypoint.sh
