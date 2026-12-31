@@ -10,5 +10,6 @@ exec supergateway \
   --stdio "node /app/dist/mcp.js" \
   --port "${TUTTI_MCP_PORT:-8000}" \
   --outputTransport streamableHttp \
+  --stateful \
   --apiKey "$TUTTI_MCP_TOKEN" \
   "$@"

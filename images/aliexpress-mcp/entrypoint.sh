@@ -17,4 +17,5 @@ exec node /usr/local/lib/node_modules/supergateway/dist/index.js \
   --stdio "aliexpress-mcp" \
   --port "${ALIEXPRESS_MCP_PORT:-8000}" \
   --outputTransport streamableHttp \
+  --stateful \
   --apiKey "$ALIEXPRESS_MCP_TOKEN"
