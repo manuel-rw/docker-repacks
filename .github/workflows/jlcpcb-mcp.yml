@@ -1,0 +1,28 @@
+name: build-jlcpcb-mcp
+
+on:
+  schedule:
+    # Check for upstream changes daily at 04:00 UTC
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+    inputs:
+      upstream_ref:
+        description: "Upstream ref to build (branch, tag or commit SHA; empty = latest of default branch)"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    uses: ./.github/workflows/_reusable-build.yml
+    with:
+      image_name: jlcpcb-mcp
+      image_dir: images/jlcpcb-mcp
+      upstream_repo: mageoch/JLCPCB-MCP-Server
+      upstream_ref: ${{ inputs.upstream_ref }}
+    secrets:
+      token: ${{ secrets.GITHUB_TOKEN }}
