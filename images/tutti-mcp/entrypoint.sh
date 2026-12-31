@@ -7,7 +7,7 @@ set -euo pipefail
 : "${TUTTI_MCP_TOKEN:?set TUTTI_MCP_TOKEN to a random secret (openssl rand -hex 32)}"
 
 exec supergateway \
-  --stdio "node /app/dist/mcp.js" \
+  --stdio "node /app/mcp-filter.js node /app/dist/mcp.js" \
   --port "${TUTTI_MCP_PORT:-8000}" \
   --outputTransport streamableHttp \
   --stateful \

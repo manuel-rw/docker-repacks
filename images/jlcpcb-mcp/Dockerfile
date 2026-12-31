@@ -59,6 +59,7 @@ ENV JLCPCB_DB_PATH=/data/lcsc_parts.db \
     JLCPCB_LOG_DIR=/data
 VOLUME ["/data"]
 
+COPY images/jlcpcb-mcp/mcp-filter.js /app/mcp-filter.js
 COPY images/jlcpcb-mcp/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 

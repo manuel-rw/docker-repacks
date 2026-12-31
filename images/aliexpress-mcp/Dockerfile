@@ -76,6 +76,7 @@ RUN pip install --no-deps . && pip check
 
 RUN useradd --system --uid 10001 --create-home --shell /usr/sbin/nologin mcp
 
+COPY images/aliexpress-mcp/mcp-filter.js /app/mcp-filter.js
 COPY images/aliexpress-mcp/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
