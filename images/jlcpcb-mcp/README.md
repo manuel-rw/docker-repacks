@@ -21,6 +21,7 @@ docker run -d --name jlcpcb-mcp \
 | `JLCPCB_APP_ID` / `JLCPCB_API_KEY` / `JLCPCB_API_SECRET` | yes | JLCPCB developer-portal credentials used by the upstream API client. The container refuses to start without them. |
 | `JLCPCB_MCP_PORT` | no | Listen port inside the container (default `8000`). |
 | `JLCPCB_DB_PATH` | no | SQLite cache path (default `/data/lcsc_parts.db`, persisted via the `/data` volume). |
+| `JLCPCB_LOG_DIR` | no | Log directory (default `/data`, writable volume). The image patches upstream so the log file no longer defaults to the read-only site-packages dir. |
 | `JLCPCB_CACHE_TTL_HOURS` / `JLCPCB_MEMBERSHIP_TTL_HOURS` | no | Upstream cache TTLs (defaults `6` / `24`). |
 
 ## MCP endpoint
