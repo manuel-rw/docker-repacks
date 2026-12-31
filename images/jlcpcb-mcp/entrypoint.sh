@@ -13,4 +13,5 @@ exec node /usr/local/lib/node_modules/supergateway/dist/index.js \
   --stdio "jlcpcb-mcp" \
   --port "${JLCPCB_MCP_PORT:-8000}" \
   --outputTransport streamableHttp \
+  --stateful \
   --apiKey "$JLCPCB_MCP_TOKEN"
